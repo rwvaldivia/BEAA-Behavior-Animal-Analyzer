@@ -66,6 +66,7 @@ flowchart TD
 ## Future work
 
 - Detection of epileptic seizures, telling them apart from other movements
+- Performance: read each video frame only once and share it among the cage threads (currently each thread opens and decodes the video on its own, so 12 cages mean 12 decodings)
 
 ## Built with
 
