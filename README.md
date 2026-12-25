@@ -25,6 +25,34 @@ The animals are filmed daily in individual cages for two to three months. Each v
 
 > **Note:** at this stage, BEAA detects movement only. It does not detect or diagnose seizures, so the recorded events must be reviewed by a specialist.
 
+## Processing flow
+
+The Java application starts **one thread per region (cage)**, so all cages are analyzed in parallel. Each thread calls the C++ library through JNI, opens the video on its own and analyzes only its region.
+
+```mermaid
+flowchart TD
+    GUI["Java GUI<br/>video file + one region per cage"] --> POOL["DispatcherThreadPool<br/>started by ThreadObserver"]
+    POOL -->|start| T1["Thread: cage 1"]
+    POOL -->|start| T2["Thread: cage 2"]
+    POOL -->|start| TN["Thread: cage N"]
+    T1 -->|JNI| READ
+    T2 -->|JNI| READ
+    TN -->|JNI| READ
+
+    subgraph NATIVE["C++ / OpenCV: run independently by each thread"]
+        READ["Read the next video frame"] --> CROP["Crop the cage region and convert to grayscale"]
+        CROP --> DIFF["Difference from the previous frame"]
+        DIFF --> FILTER["Threshold, blur and contour detection"]
+        FILTER --> CHECK{"Sustained movement<br/>in a 3-second window?"}
+        CHECK -->|yes| SAVE["Save the segment to the cage AVI file"]
+        CHECK -->|no| DROP["Release older frames"]
+        SAVE --> READ
+        DROP --> READ
+    end
+
+    NATIVE -->|all threads finished| DONE["ThreadObserver reports the processing time"]
+```
+
 ![BEAA main window](Behavior.png)
 
 ## Features
