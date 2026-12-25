@@ -91,7 +91,3 @@ flowchart TD
 ## License
 
 GNU General Public License, version 2 or later, as stated in the source file headers.
-
-## Author
-
-Richard William Valdivia
