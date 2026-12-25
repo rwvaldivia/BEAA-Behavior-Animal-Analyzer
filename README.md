@@ -1,31 +1,68 @@
-# BEAA - Behavior Animal Analyzer - Analisador de comportamento animal
-Open source software written in Java and C
-<h1 align="center">
-<img src="https://github.com/rwvaldivia/BEAA-Behavior-Animal-Analyzer/blob/master/Processamento.png">
-</h1>
+# BEAA - Behavior Animal Analyzer
 
----
+**Open-source computer vision tool that monitors laboratory rats on video and flags movement events for the study of epileptic seizures.**
 
-# Resumo
+![Video processing window with numbered regions over the cages](Processamento.png)
 
-Esta é uma ferramenta no formato de software livre, baseado em Visão Computacional com o auxílio da biblioteca openCV para Processamento de Imagens de ratos de laboratório da espécie Sprague Dawlay (brancos albinos) para análise de um comportamento específico. 
+## Project status
 
-O objetivo é, através do processamento computacional, verificar a periodicidade de convulsões epiléticas que ocorrem durante um período de tempo ao longo do tratamento da espécie com um nível ótimo de precisão nessa avaliação que atualmente vem sendo realizado de forma manual por alunos de laboratório do Departamento de Neurofisiologia da Escola Paulista de Medicina - EPM.
+**Work in progress.** The current version detects and records movement. **Seizure detection is not yet implemented** and is planned as future work.
 
-# Justificativa e definição do problema
-Sistemas que deem suporte à Visão Computacional (VC) são hoje uma realidade em diversas áreas do conhecimento. A VC é uma área relacionada à computação gráfica e que ligada ao reconhecimento de face, rastreamento de objetos e detecção de movimentos utiliza o processamento de imagem e processamento de vídeo como recurso para análise de ambiente se tornando ótimo para esse trabalho.
+## Overview
 
-Atualmente no laboratório de Neurofisiologia do Departamento de Fisiologia da Escola Paulista de Medicina é realizada pesquisas em ratos da raça Sprague Dawlay com a manipulação de células tronco para o tratamento de epilepsias através de estudos. Os modelos experimentais (ratos) são primeiramente manipulados com a droga Pilocarpina. Essa droga ativa as vias colinérgicas e induz o rato a epilepsia, potencializando a ação de neuros-transmissores deixando-os excitados. Após esse primeiro momento são observadas as frequências de crises convulsivas nos modelos.
+BEAA is being developed for the Neurophysiology Department of Escola Paulista de Medicina (EPM), Federal University of São Paulo (UNIFESP).
 
-Os animais são filmados em caixas individuais diariamente com a periodicidade entre dois a três meses, gerando muitas horas de filmagem que depois são assistidos manualmente por alunos para a identificação e quantificação das crises de cada animal.
+The laboratory studies stem cell therapy for epilepsy in Sprague Dawley (albino) rats. Epilepsy is induced with pilocarpine, a drug that activates cholinergic pathways, and the frequency of seizures is then observed over time.
 
-Cada vídeo grava 12 animais simultaneamente durante o período de observação de 8 horas. Dessa forma são realizadas anotações sobre datas e horários das convulsões. A ferramenta deverá ser capaz de realizar tais apontamentos de forma on-line de modo a mitigar o trabalho feito por observadores humanos e apresentar os resultados para posterior análise e validação pelos especialistas.
+The animals are filmed daily in individual cages for two to three months. Each video records 12 animals during an 8-hour observation period, and students watched the footage manually to identify and count the seizures of each animal. BEAA aims to reduce this work and to present the detected events for later review and validation by specialists.
 
-Assim a proposta de pesquisa é realizar o monitoramento de ratos de laboratório do Departamento de Neurofisiologia da Escola Paulista de Medicina e quantificar os resultados diários de convulsões epiléticas ocorridas através de um sistema baseado em Visão Computacional e Processamento de imagens. 
+## How it works
 
----
+1. **Create a project:** choose a video file and mark one region over each cage.
+2. **Tune the detection:** adjust the *sensitivity* and *blur* settings and check the result in the preview.
+3. **Process:** consecutive frames of each region are compared (frame differencing, thresholding and contour detection) to find movement.
+4. **Review:** when movement is sustained, the segment is saved to an AVI file as a numbered event.
 
-<h1 align="center">
-<img src="https://github.com/rwvaldivia/BEAA-Behavior-Animal-Analyzer/blob/master/Behavior.png">
-</h1>
+> **Note:** at this stage, BEAA detects movement only. It does not detect or diagnose seizures, so the recorded events must be reviewed by a specialist.
 
+![BEAA main window](Behavior.png)
+
+## Features
+
+- Multiple projects, with their settings stored in XML
+- Numbered regions of interest, one per animal
+- Adjustable sensitivity and blur
+- Preview and live view of the processing
+- Automatic recording of video clips with the detected events
+
+## Future work
+
+- Detection of epileptic seizures, telling them apart from other movements
+
+## Built with
+
+- **Java 1.7** (Swing) for the graphical interface
+- **C++** for the image processing library, connected through JNI
+- **OpenCV 2.4.8**
+
+## Repository structure
+
+| Folder | Content |
+|---|---|
+| `Source - Java` | Graphical interface and processing threads |
+| `Source - C` | C++ image processing library and OpenCV studies |
+| `Binary` | Windows distribution with runtime, libraries and demo projects |
+
+## Running on Windows
+
+1. Copy the `Binary/ImageProc` folder to `C:\ImageProc` (the application expects this path).
+2. Run `ImageProcx86.bat` (the repository includes only the 32-bit OpenCV libraries).
+3. Create a new project, or open the demonstration project and update its video file.
+
+## License
+
+GNU General Public License, version 2 or later, as stated in the source file headers.
+
+## Author
+
+Richard William Valdivia
